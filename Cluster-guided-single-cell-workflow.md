@@ -1,0 +1,74 @@
+# Cluster-guided single-cell workflow
+
+`WDL/ctat-mutations-DV-cluster-guided.wdl` (new in 6.0.0)
+
+## Why
+
+A variant carried by one cell population is diluted when all cells are pooled. If those cells
+contribute a small share of the reads at a site, the variant falls below the caller's threshold
+and is missed, even though it is plain to see within that population. Calling each cell cluster
+separately avoids the dilution.
+
+## What it does
+
+1. **Full-sample arm.** Runs the standard ctat-mutations-DV workflow on the whole sample,
+   including annotation and the cancer report.
+2. **Per-cluster arm.** Splits the BAM by cell cluster, and runs DeepVariant on each cluster with
+   at least `min_cells_per_cluster` cells (default 25).
+3. **Low-fraction scan.** Counts alleles in each cluster to catch variants present in too few
+   reads for DeepVariant to report.
+4. **Re-measurement.** Every site found by any arm is re-counted in every cluster, so absence is
+   measured rather than assumed.
+5. **Background test.** A beta-binomial model of sequencing and library errors is fitted from
+   the sample's own background positions, and each cluster's alt count is tested against it.
+6. **Annotation.** The union of sites goes through the standard annotation, and optionally a
+   recurrence panel of normals.
+7. **Joint VCF.** One VCF with the clusters as samples.
+
+This workflow stops at detection and annotation. Deciding what a variant is (germline, somatic,
+RNA editing, artefact) is left to downstream analysis of the joint VCF.
+
+## Inputs
+
+| input | |
+|---|---|
+| `bam` | aligned single-cell BAM with cell-barcode and UMI tags |
+| `cell_clusters_info` | two tab-separated columns: cell barcode, cluster name |
+| `cell_barcode_bam_tag` | default `CB` |
+| `umi_bam_tag` | default `UB`; pass the tag your BAM actually uses, or every read counts as its own molecule |
+| `is_long_reads` | default true |
+| `min_cells_per_cluster` | default 25 |
+| `alpha_level` | background-test significance cutoff, default 0.001 |
+| `pon_vcf` | optional recurrence panel of normals; adds `PON_N` and `PON_N_LOWVAF`, filters nothing |
+| `immune_loci_bed` | optional BED of HLA / MHC / IG / TR regions, written to `IMMUNE_LOCUS` |
+
+The annotation resources are the same as for the main workflow.
+
+## The joint VCF
+
+Each cluster is a sample column, with these FORMAT fields:
+
+| field | |
+|---|---|
+| `GT` | 0/1 where detected |
+| `DP`, `AD`, `VAF` | molecule depth, ref/alt molecule counts, alt fraction |
+| `CELLS`, `ACELLS` | cells covering the site; cells carrying the alt |
+| `RDP` | read depth |
+| `BBP` | background-test p-value |
+| `DVF` | this cluster's DeepVariant FILTER at the site |
+
+INFO adds `FOUND_IN` (which arm found the site), `CLUSTERS_PRESENT`, `N_PRESENT`,
+`CLUSTERS_DV_PASS`, `POOLED_PASS`, `MEDIAN_VAF_PRESENT`, and the panel and region flags, as well as
+the standard annotations.
+
+## The background model
+
+The beta-binomial background model is the method described for SComatic (Muyas et al., Nat
+Biotechnol 2024; see [[Citations]]). The code in ctat-mutations-DV is our own implementation of
+that method. It counts cells rather than molecules, because molecules from one cell share their
+reverse-transcription and amplification history and are not independent evidence.
+
+## Further reading
+
+- [docs/CLUSTER_GUIDED_DESIGN.md](https://github.com/MethodsDev/ctat-mutations-DV/blob/master/docs/CLUSTER_GUIDED_DESIGN.md): design and implementation
+- [docs/BETA_BINOMIAL_BACKGROUND_MODEL.md](https://github.com/MethodsDev/ctat-mutations-DV/blob/master/docs/BETA_BINOMIAL_BACKGROUND_MODEL.md): the background model in detail

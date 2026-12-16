@@ -1,0 +1,24 @@
+# Running on Terra
+
+A GRCh38 workflow with every resource preconfigured is on Dockstore:
+[hg38_ctat-mutations-DV](https://dockstore.org/workflows/github.com/MethodsDev/ctat-mutations-DV/hg38_ctat-mutations-DV:master?tab=info).
+
+Import it into your Terra workspace, then set:
+
+- `sample_id`
+- `fastq_left` (and `fastq_right` for paired reads), or `bam` and `bai`
+- `is_long_reads` for PacBio data
+- `singlecell_mode`, `cell_barcode_bam_tag` and `umi_bam_tag` for single-cell data
+
+The genome lib and annotation resources, including the OpenCRAVAT module library
+(`cravat_v3.tar.gz`) and AlphaMissense, are read from the CTAT genome lib bucket. The annotation
+switches (`incl_cravat`, `incl_alphamissense`, and so on) work as described in
+[[Variant annotation]].
+
+GPU DeepVariant is available with `deepvariant_use_gpu=true`.
+
+## Cost
+
+Tasks run on preemptible VMs by default (`preemptible = 2`): each task tries up to two preemptible
+VMs, which cost much less, before falling back to a regular VM. Set `preemptible = 0` to use
+regular VMs throughout, for example when a deadline matters more than cost.
