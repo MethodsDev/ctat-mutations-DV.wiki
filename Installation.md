@@ -29,21 +29,16 @@ with its mutation lib (`ctat_mutation_lib/`), which holds the annotation resourc
 1. Download the GRCh38 plug-n-play genome lib,
    `GRCh38_gencode_v22_CTAT_lib_Mar012021.plug-n-play.tar.gz`, from
    https://data.broadinstitute.org/Trinity/CTAT_RESOURCE_LIB/__genome_libs_StarFv1.10/ and unpack it.
-2. Add the mutation lib supplement, following the
-   [ctat-mutations installation instructions](https://github.com/TrinityCTAT/ctat-mutations/wiki/CTAT-mutations-installation).
+2. Add the mutation lib supplement.
 
-### Files added in 6.0.0
+   > **TODO (placeholder):** download link for the December 2026 mutation lib supplement and the
+   > command that integrates it into the genome lib. Both are being prepared separately.
 
-Release 6.0.0 uses three resources that are not in the July 2020 mutation lib supplement:
-
-| file in `ctat_mutation_lib/` | used for | if absent |
-|---|---|---|
-| `cravat_v3/` | OpenCRAVAT 3.x module library | OpenCRAVAT step skipped |
-| `alphamissense.hg38.vcf.gz` (+ `.tbi`) | AlphaMissense scores | step skipped |
-| `RNAediting.library.vcf.gz` (+ `.csi`) | REDIportal v3 RNA-editing sites | the older library still works, without the `REDI_*` fields |
-
-Each step is skipped with a warning when its file is missing, so an older lib still runs. To
-build these files yourself, see [[Building the mutation lib]].
+Release 6.0.0 uses three resources that the July 2020 supplement does not have: the OpenCRAVAT
+module library (`cravat_v3/`), AlphaMissense (`alphamissense.hg38.vcf.gz`) and the REDIportal v3
+RNA-editing library (`RNAediting.library.vcf.gz`). With an older lib, the OpenCRAVAT and
+AlphaMissense steps are skipped with a warning, and RNA-editing annotation uses the older library
+without the `REDI_*` fields. To build these files yourself, see [[Building the mutation lib]].
 
 ## Test run
 
