@@ -2,6 +2,7 @@
 
 - [[Home]]
 - [[Installation]]
+- [[Setting up the CTAT genome lib]]
 - [[Running ctat-mutations-DV]]
 - [[Output files]]
 - [[Variant annotation]]
