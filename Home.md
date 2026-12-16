@@ -16,6 +16,7 @@ It handles:
 | | |
 |---|---|
 | [[Installation]] | Docker, the CTAT genome lib, and a test run |
+| [[Setting up the CTAT genome lib]] | Install or upgrade the mutation lib with the installer in the image |
 | [[Running ctat-mutations-DV]] | Command-line usage and the main options |
 | [[Output files]] | What the pipeline writes, and the annotation fields in the VCF |
 | [[Variant annotation]] | The annotation resources, including OpenCRAVAT licensing |
