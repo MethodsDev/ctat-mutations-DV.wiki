@@ -65,8 +65,15 @@ the standard annotations.
 
 The beta-binomial background model is the method described for SComatic (Muyas et al., Nat
 Biotechnol 2024; see [[Citations]]). The code in ctat-mutations-DV is our own implementation of
-that method. It counts cells rather than molecules, because molecules from one cell share their
-reverse-transcription and amplification history and are not independent evidence.
+that method. It counts cells rather than molecules. With UMIs, each molecule is an independent copy
+of one RNA molecule, but molecules from the same cell are not independent observations of a
+mutation: a mutation is carried by a cell's genome, and a strongly expressing cell yields many alt
+molecules from one genotype. Cell-level effects (allele-specific expression, a cell with high RNA
+editing, doublets) also put the same alt on many molecules of one cell. At background positions
+sequencing errors almost never repeat within a cell (1.00 alt molecule per alt-carrying cell,
+against 3.58 at candidate sites), so a model fitted on background and applied to molecule counts
+would treat within-cell repeats as independent evidence and overstate significance. Counting cells
+measures what the test is meant to ask: how many cells carry the allele.
 
 ## Further reading
 
