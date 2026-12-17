@@ -64,33 +64,25 @@ current release:
 - Optional parts whose md5 has not changed are kept rather than downloaded again.
 - Every change is recorded in `ctat_genome_lib_manifest.json` in the genome lib directory.
 
-Libs installed before December 2026 hold the July 2020 mutation lib. Upgrading removes COSMIC
-(unless you supply your own, below) and rebuilds `ref_annot.splice_adj.bed.gz` with a fixed script
-that includes the splice sites of every isoform. The old OpenCRAVAT 2 library (`cravat/`) is no
-longer used.
+Libs installed before December 2026 hold the July 2020 mutation lib. Upgrading to the current
+release (Dec2026b) brings in the REDIportal v3 RNA-editing sites (with the `REDI_*` fields), the
+OpenCRAVAT 3 module library (`cravat_v3/`) and AlphaMissense, removes COSMIC (unless you supply your
+own, below), and rebuilds `ref_annot.splice_adj.bed.gz` with a fixed script that includes the
+splice sites of every isoform. The old OpenCRAVAT 2 library (`cravat/`) is no longer used.
 
-> **Being added:** the REDIportal v3 RNA-editing sites (with the `REDI_*` fields), the OpenCRAVAT 3
-> module library (`cravat_v3/`) and AlphaMissense are being added to the GRCh38 mutation lib
-> release. Until they are, the installed lib has the earlier REDIportal library and no `cravat_v3/`
-> or AlphaMissense, so ctat-mutations-DV skips the OpenCRAVAT and AlphaMissense steps. When they
-> are published, rerun `install-mutation-lib` to add them. To build them yourself now, see
-> [[Building the mutation lib]].
+## The OpenCRAVAT module library
 
-## Optional parts
-
-A release can list optional parts, which are installed by default (see the note above about the
-parts being added now). To leave one out, add
-`--skip <name>`. The large one is the OpenCRAVAT module library (about 20 GB unpacked):
+The OpenCRAVAT module library (`cravat_v3/`, a 5.5 GB download, about 20 GB unpacked) is installed
+by default. To leave it out, add `--skip cravat_v3`:
 
 ```bash
 ... install-mutation-lib --genome_lib_dir /genome_lib --CPU 4 --skip cravat_v3
 ```
 
-Without it, ctat-mutations-DV skips the OpenCRAVAT step with a warning. The cancer variant report
-then has no CHASMplus, VEST, CIViC, ClinVar or cancer-hotspot annotation. Without AlphaMissense,
-the AlphaMissense step is skipped the same way.
-
-`status` lists the optional parts of the installed release.
+Without it, ctat-mutations-DV skips the OpenCRAVAT step with a warning, and the cancer variant
+report has no CHASMplus, VEST, CIViC, ClinVar or cancer-hotspot annotation. CHASMplus and VEST are
+free for academic and non-commercial use; commercial users should arrange a license with OpenCRAVAT
+(https://opencravat.org), or skip the library or run with `--no_cravat`.
 
 ## COSMIC
 
