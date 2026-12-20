@@ -15,6 +15,7 @@ step whose resource file is missing is skipped. The fields each step writes are 
 | Homopolymers and sequence entropy | reference genome | `incl_homopolymers` |
 | Distance to splice junctions | reference annotation | `incl_splice_dist` |
 | Missense pathogenicity | AlphaMissense | `incl_alphamissense` |
+| Likely sequencing artifacts | panel of normals (PoN) | `pon=none` in the Terra workflow; leave out `pon_vcf` elsewhere |
 | Clinical and cancer databases | OpenCRAVAT | `incl_cravat` |
 
 ## RNA editing (REDIportal v3)
@@ -33,6 +34,37 @@ Every missense SNV gets its AlphaMissense pathogenicity score (`AM_SCORE`, 0-1),
 (`AM_CLASS`: likely_benign below 0.34, likely_pathogenic above 0.564, ambiguous in between), the
 amino-acid change (`AM_PROTEIN`) and the canonical transcript that was scored (`AM_TRANSCRIPT`).
 The AlphaMissense predictions are licensed CC BY 4.0.
+
+## Flagging likely artifacts: panels of normals (PoN)
+
+The CTAT mutation lib has a panel of normals for each sequencing technology below. The panels reflect
+likely sequencing artifacts, as perceived from tech-matched data sets. A call that matches a panel
+allele exactly gets two counts, which flag it as a likely artifact:
+
+- `PON_N`: how many panel samples had the same call
+- `PON_N_LOWVAF`: how many of those had it at a low allele fraction, as artifacts usually are
+
+**Nothing is filtered.** The counts are there for you to weigh; higher counts mean the same call recurred
+in more samples. Known RNA-editing sites are also in the panels, so check `RNAEDIT` too. A call without
+the counts is not thereby shown to be real.
+
+By default (`auto`) the panel is chosen from your settings:
+
+| data | command options | Terra inputs | panel |
+|---|---|---|---|
+| bulk short reads | default | default | `illumina_bulk` |
+| bulk long reads | `--is_long_reads` | `is_long_reads` | `bulk_kinnex` |
+| single-cell long reads | `--is_long_reads --is_single_cells` | `is_long_reads`, `singlecell_mode` | `sc_kinnex_10x` |
+| single-cell short reads | `--is_single_cells` | `singlecell_mode` | none available |
+
+The long-read panels are for PacBio Kinnex. For other long reads, such as Nanopore, use `none`.
+
+To choose for yourself, set `--pon` (or `pon` on Terra) to a panel name or `none`. To use your own
+bgzipped, indexed VCF, give its path to `--pon`, or set `pon_vcf` and `pon_vcf_index` on Terra. The
+VCF header line `##ctat_mutations_DV_PoN` names the panel that was used.
+
+If the command finds no panel in your mutation lib, it prints a warning and carries on without one. To
+add the panels, rerun `install-mutation-lib` (see [[Installation]]).
 
 ## OpenCRAVAT
 

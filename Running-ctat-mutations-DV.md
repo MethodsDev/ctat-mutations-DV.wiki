@@ -92,6 +92,7 @@ Add `--filter_ready_vcf` if the VCF is already annotated and only the cancer rep
 | `--star_limitBAMsortRAM` | STAR's BAM-sort memory limit |
 | `--extra_fasta` | an extra sequence (e.g. a viral genome) to align and call against |
 | `--no_annotate_variants` | call only, no annotation |
+| `--pon` | panel of normals: `auto` (default), a panel name, your own VCF, or `none`; see [[Variant annotation]] |
 | `--no_cravat` | skip OpenCRAVAT; this also skips the cancer report, which relies on it |
 | `--no_filter_cancer_variants` | skip the cancer report |
 | `--version` | print the version |

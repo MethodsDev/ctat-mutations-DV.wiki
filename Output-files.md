@@ -30,6 +30,7 @@ Each step adds INFO fields. See [[Variant annotation]] for the sources.
 | `Homopolymer`, `Entropy` | reference sequence | homopolymer nearby; sequence entropy around the site |
 | `SPLICEADJ`, `DJ` | reference annotation | near an exon boundary; distance to the closest junction |
 | `AM_SCORE`, `AM_CLASS`, `AM_PROTEIN`, `AM_TRANSCRIPT` | AlphaMissense | missense pathogenicity score and class |
+| `PON_N`, `PON_N_LOWVAF` | panel of normals | panel samples with the same call; how many had it at a low allele fraction |
 | `chasmplus_*`, `vest_*` | OpenCRAVAT | CHASMplus and VEST scores and p-values |
 | `clinvar_*` | OpenCRAVAT | ClinVar significance, oncogenicity and somatic clinical impact |
 | `civic_*` | OpenCRAVAT | CIViC curated variant |

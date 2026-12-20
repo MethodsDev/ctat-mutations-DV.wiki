@@ -39,7 +39,7 @@ RNA editing, artefact) is left to downstream analysis of the joint VCF.
 | `is_long_reads` | default true |
 | `min_cells_per_cluster` | default 25 |
 | `alpha_level` | background-test significance cutoff, default 0.001 |
-| `pon_vcf` | optional recurrence panel of normals; adds `PON_N` and `PON_N_LOWVAF`, filters nothing |
+| `pon_vcf` | optional panel of normals, with its index in `pon_vcf_index`; not chosen automatically here. For Kinnex data use `ctat_mutation_lib/pon/ctat_dv_pon.sc_kinnex_10x.hg38.v3/recurrence_sites.vcf.gz`. Adds `PON_N` and `PON_N_LOWVAF`, filters nothing |
 | `immune_loci_bed` | optional BED of HLA / MHC / IG / TR regions, written to `IMMUNE_LOCUS` |
 
 The annotation resources are the same as for the main workflow.

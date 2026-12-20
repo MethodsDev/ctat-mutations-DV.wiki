@@ -6,9 +6,12 @@ A GRCh38 workflow with every resource preconfigured is on Dockstore:
 Import it into your Terra workspace, then set:
 
 - `sample_id`
-- `fastq_left` (and `fastq_right` for paired reads), or `bam` and `bai`
+- `fastq_left` (and `fastq_right` for paired reads), or `bam` and `bai` (`bai` is optional; without it
+  the BAM is sorted and indexed first)
 - `is_long_reads` for PacBio data
 - `singlecell_mode`, `cell_barcode_bam_tag` and `umi_bam_tag` for single-cell data
+- `pon = "none"` for long reads that are not PacBio Kinnex; otherwise the matching panel of normals is
+  chosen for you (see [[Variant annotation]])
 
 The genome lib and annotation resources, including the OpenCRAVAT module library
 (`cravat_v3.tar.gz`) and AlphaMissense, are read from the CTAT genome lib bucket. The annotation
