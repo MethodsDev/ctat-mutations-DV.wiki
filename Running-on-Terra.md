@@ -20,6 +20,12 @@ switches (`incl_cravat`, `incl_alphamissense`, and so on) work as described in
 
 GPU DeepVariant is available with `deepvariant_use_gpu=true`.
 
+Coverage capping runs with 32 GB of memory; raise `normalize_memory_gb` if that step runs out.
+
+The [[Cluster-guided single-cell workflow]] is on Dockstore too, as
+[ctat-mutations-DV-cluster-guided](https://dockstore.org/workflows/github.com/MethodsDev/ctat-mutations-DV/ctat-mutations-DV-cluster-guided:master?tab=info).
+It takes its genome and annotation files as explicit inputs.
+
 ## Cost
 
 Tasks run on preemptible VMs by default (`preemptible = 2`): each task tries up to two preemptible

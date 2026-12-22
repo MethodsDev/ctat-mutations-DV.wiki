@@ -1,6 +1,8 @@
 # Cluster-guided single-cell workflow
 
-`WDL/ctat-mutations-DV-cluster-guided.wdl` (new in 6.0.0)
+`WDL/ctat-mutations-DV-cluster-guided.wdl` (new in 6.0.0). On Dockstore as
+[ctat-mutations-DV-cluster-guided](https://dockstore.org/workflows/github.com/MethodsDev/ctat-mutations-DV/ctat-mutations-DV-cluster-guided:master?tab=info)
+(from 6.1.2).
 
 ## Why
 
@@ -12,7 +14,7 @@ separately avoids the dilution.
 ## What it does
 
 1. **Full-sample arm.** Runs the standard ctat-mutations-DV workflow on the whole sample,
-   including annotation and the cancer report.
+   including annotation, the cancer report and the single-cell variant report.
 2. **Per-cluster arm.** Splits the BAM by cell cluster, and runs DeepVariant on each cluster with
    at least `min_cells_per_cluster` cells (default 25).
 3. **Low-fraction scan.** Counts alleles in each cluster to catch variants present in too few
@@ -33,7 +35,7 @@ RNA editing, artefact) is left to downstream analysis of the joint VCF.
 | input | |
 |---|---|
 | `bam` | aligned single-cell BAM with cell-barcode and UMI tags |
-| `cell_clusters_info` | two tab-separated columns: cell barcode, cluster name |
+| `cell_clusters_info` | two tab-separated columns: cell barcode, cluster name. Barcodes must match the BAM's cell-barcode tag exactly. Cluster names go into file names and shell commands: use letters, digits, `_` or `-` (numbers alone are fine), and do not use `POOLED` |
 | `cell_barcode_bam_tag` | default `CB` |
 | `umi_bam_tag` | default `UB`; pass the tag your BAM actually uses, or every read counts as its own molecule |
 | `is_long_reads` | default true |
@@ -41,6 +43,7 @@ RNA editing, artefact) is left to downstream analysis of the joint VCF.
 | `alpha_level` | background-test significance cutoff, default 0.001 |
 | `pon_vcf` | optional panel of normals, with its index in `pon_vcf_index`; not chosen automatically here. For Kinnex data use `ctat_mutation_lib/pon/ctat_dv_pon.sc_kinnex_10x.hg38.v3/recurrence_sites.vcf.gz`. Adds `PON_N` and `PON_N_LOWVAF`, filters nothing |
 | `immune_loci_bed` | optional BED of HLA / MHC / IG / TR regions, written to `IMMUNE_LOCUS` |
+| `normalize_memory_gb` | memory for coverage capping, default 32 |
 
 The annotation resources are the same as for the main workflow.
 

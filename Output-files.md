@@ -11,7 +11,7 @@
 | `{sample_id}.deepvariant.cancer.vcf` | variants selected for the cancer report |
 | `{sample_id}.deepvariant.cancer.tsv` | the cancer report as a table |
 | `{sample_id}.cancer.igvjs_viewer.html` | interactive IGV report of the cancer variants |
-| `{sample_id}.single_cell_variant_report.tsv.gz` | per-cell variant evidence, in single-cell mode |
+| `{sample_id}.single_cell_variant_report.tsv.gz` | per-cell variant evidence, in single-cell mode (in the cluster-guided workflow, for the full-sample arm) |
 | `{sample_id}.variant-ready.bam` | the alignment DeepVariant was run on |
 
 ## Annotation fields in the VCF
